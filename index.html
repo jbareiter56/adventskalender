@@ -367,7 +367,7 @@
       <p class="subtitle">24 meiner liebsten, gemütlichen Songs für einen kuscheligen Dezember – jeden Tag öffnet sich ein neue ausgewählte Perle für Dich.</p>
       <div class="top-controls">
         <button id="bgMusikBtn" class="pill-btn" onclick="toggleBgMusik()">🎵 Hintergrundmusik: Aus</button>
-        <button id="testModusBtn" class="pill-btn" onclick="toggleTestModus()">🛠️ Vorschau: Aus</button>
+        <button id="testModusBtn" class="pill-btn" onclick="toggleTestModus()" style="display: none;">🛠️ Vorschau: Aus</button>
       </div>
     </header>
 
@@ -445,8 +445,16 @@
     // ============================================================
     // 2. LOGIK (Datum, Audio, Reaktionen)
     // ============================================================
-    let testModus = false;
+    const istVorschauUrl = new URLSearchParams(window.location.search).has("vorschau");
+    let testModus = istVorschauUrl;
     let bgWarAktivVorKapitel = false;
+
+    const testModusBtn = document.getElementById("testModusBtn");
+    if (istVorschauUrl && testModusBtn) {
+      testModusBtn.style.display = "inline-block";
+      testModusBtn.textContent = "🛠️ Vorschau: An (Alle offen)";
+      testModusBtn.classList.add("aktiv");
+    }
 
     const grid = document.getElementById("kalenderGrid");
     const bgMusik = document.getElementById("bgMusik");
